@@ -23,9 +23,7 @@ jobs:
 
       - name: Generate profile SVGs
         env:
-          # Optional: add a fine-grained PAT named GH_STATS_TOKEN in repo secrets
-          # to include private-repo contribution counts; otherwise uses default GITHUB_TOKEN.
-          GITHUB_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
         run: python3 scripts/build_profile.py
 
       - name: Commit updated assets

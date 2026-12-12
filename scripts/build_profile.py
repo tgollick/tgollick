@@ -10,6 +10,8 @@ from __future__ import annotations
 import html
 import json
 import os
+import sys
+from typing import Any
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -152,7 +154,12 @@ query($login: String!) {
 
 def fetch_github_stats(username: str) -> dict:
     token = os.environ.get("GH_STATS_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    in_ci = os.environ.get("GITHUB_ACTIONS") == "true"
+
     if not token:
+        if in_ci:
+            raise SystemExit("Error: GH_STATS_TOKEN secret is missing.")
+        print("No token set locally — using preview fallback stats.", file=sys.stderr)
         return fallback_stats()
 
     payload = json.dumps(
@@ -172,38 +179,29 @@ def fetch_github_stats(username: str) -> dict:
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
             body = json.loads(resp.read().decode("utf-8"))
-        user = body["data"]["user"]
-    except (urllib.error.URLError, KeyError, TypeError, ValueError):
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")
+        if in_ci:
+            raise SystemExit(f"GitHub GraphQL HTTP {exc.code}: {detail}") from exc
+        print(
+            f"GitHub GraphQL HTTP {exc.code} — using fallback: {detail}",
+            file=sys.stderr,
+        )
+        return fallback_stats()
+    except (urllib.error.URLError, ValueError) as exc:
+        if in_ci:
+            raise SystemExit(f"GitHub GraphQL request failed: {exc}") from exc
+        print(f"Request failed ({exc}) — using fallback.", file=sys.stderr)
         return fallback_stats()
 
-    repos_data = user["repositories"]
-    repo_count = repos_data["totalCount"]
-    stars = sum(n["stargazerCount"] for n in repos_data["nodes"])
+    if body.get("errors"):
+        msg = json.dumps(body["errors"], indent=2)
+        if in_ci:
+            raise SystemExit(f"GitHub GraphQL errors:\n{msg}")
+        print(f"GitHub GraphQL errors — using fallback:\n{msg}", file=sys.stderr)
+        return fallback_stats()
 
-    lang_totals: dict[str, int] = {}
-    for repo in repos_data["nodes"]:
-        for edge in repo["languages"]["edges"]:
-            name = edge["node"]["name"]
-            if name in {"HTML", "CSS", "SCSS", "Makefile", "Shell", "Dockerfile"}:
-                continue
-            lang_totals[name] = lang_totals.get(name, 0) + edge["size"]
-
-    total_bytes = sum(lang_totals.values()) or 1
-    top_langs = sorted(lang_totals.items(), key=lambda kv: kv[1], reverse=True)[:4]
-    langs = [(name, round((size / total_bytes) * 100, 1)) for name, size in top_langs]
-
-    cal = user["contributionsCollection"]["contributionCalendar"]
-    weeks = cal["weeks"][-52:]
-    streak = compute_streak(weeks)
-
-    return {
-        "commits_year": cal["totalContributions"],
-        "repos": repo_count,
-        "stars": stars,
-        "streak": streak,
-        "langs": langs or fallback_stats()["langs"],
-        "weeks": weeks,
-    }
+    user = body["data"]["user"]
 
 
 def compute_streak(weeks: list[dict]) -> int:
