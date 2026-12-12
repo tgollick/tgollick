@@ -201,7 +201,40 @@ def fetch_github_stats(username: str) -> dict:
         print(f"GitHub GraphQL errors — using fallback:\n{msg}", file=sys.stderr)
         return fallback_stats()
 
-    user = body["data"]["user"]
+    user = (body.get("data") or {}).get("user")
+    if not user:
+        if in_ci:
+            raise SystemExit(f"GitHub GraphQL returned no user data for '{username}'.")
+        return fallback_stats()
+
+    repos_data = user["repositories"]
+    repo_count = repos_data["totalCount"]
+    stars = sum(n["stargazerCount"] for n in repos_data["nodes"])
+
+    lang_totals: dict[str, int] = {}
+    for repo in repos_data["nodes"]:
+        for edge in repo["languages"]["edges"]:
+            name = edge["node"]["name"]
+            if name in {"HTML", "CSS", "SCSS", "Makefile", "Shell", "Dockerfile"}:
+                continue
+            lang_totals[name] = lang_totals.get(name, 0) + edge["size"]
+
+    total_bytes = sum(lang_totals.values()) or 1
+    top_langs = sorted(lang_totals.items(), key=lambda kv: kv[1], reverse=True)[:4]
+    langs = [(name, round((size / total_bytes) * 100, 1)) for name, size in top_langs]
+
+    cal = user["contributionsCollection"]["contributionCalendar"]
+    weeks = cal["weeks"][-52:]
+    streak = compute_streak(weeks)
+
+    return {
+        "commits_year": cal["totalContributions"],
+        "repos": repo_count,
+        "stars": stars,
+        "streak": streak,
+        "langs": langs or fallback_stats()["langs"],
+        "weeks": weeks,
+    }
 
 
 def compute_streak(weeks: list[dict]) -> int:
