@@ -62,13 +62,13 @@
   <!-- KPI Row -->
   <line x1="40" y1="222" x2="280" y2="222" stroke="#eae7e1" stroke-width="1" />
   <text x="40" y="242" class="mono" font-size="9.5" letter-spacing="0.8" fill="#8f8980">CONTRIBS / 1Y</text>
-  <text x="40" y="264" class="mono" font-size="18" font-weight="600" fill="#1f1d1b">482</text>
+  <text x="40" y="264" class="mono" font-size="18" font-weight="600" fill="#1f1d1b">146</text>
 
   <text x="148" y="242" class="mono" font-size="9.5" letter-spacing="0.8" fill="#8f8980">REPOS</text>
-  <text x="148" y="264" class="mono" font-size="18" font-weight="600" fill="#1f1d1b">18</text>
+  <text x="148" y="264" class="mono" font-size="18" font-weight="600" fill="#1f1d1b">12</text>
 
   <text x="224" y="242" class="mono" font-size="9.5" letter-spacing="0.8" fill="#8f8980">STARS</text>
-  <text x="224" y="264" class="mono" font-size="18" font-weight="600" fill="#1f1d1b">24</text>
+  <text x="224" y="264" class="mono" font-size="18" font-weight="600" fill="#1f1d1b">1</text>
 
   <!-- Right Panel: devfetch Readout -->
   <text x="324" y="75" class="mono" font-size="13" font-weight="600">
@@ -85,7 +85,7 @@
   <!-- Language Breakdown -->
   <text x="324" y="245" class="mono" font-size="10" letter-spacing="1.2" fill="#5c5750">PRIMARY LANGUAGES</text>
   <g clip-path="url(#langBarClip)">
-    <rect x="324.0" y="256" width="205.0" height="8" fill="#1d63dc" /><rect x="529.0" y="256" width="136.6" height="8" fill="#6e42c1" /><rect x="665.6" y="256" width="78.1" height="8" fill="#c93b3b" /><rect x="743.7" y="256" width="68.3" height="8" fill="#1a7f4b" />
+    <rect x="324.0" y="256" width="384.7" height="8" fill="#6e42c1" /><rect x="708.7" y="256" width="81.7" height="8" fill="#1d63dc" /><rect x="790.4" y="256" width="11.8" height="8" fill="#1a7f4b" /><rect x="802.2" y="256" width="9.8" height="8" fill="#1a7f4b" />
   </g>
-  <circle cx="328" cy="279" r="3.5" fill="#1d63dc" /><text x="337" y="283" class="mono muted" font-size="11">Python <tspan fill="#8f8980">42%</tspan></text><circle cx="450" cy="279" r="3.5" fill="#6e42c1" /><text x="459" y="283" class="mono muted" font-size="11">TypeScript <tspan fill="#8f8980">28%</tspan></text><circle cx="572" cy="279" r="3.5" fill="#c93b3b" /><text x="581" y="283" class="mono muted" font-size="11">C <tspan fill="#8f8980">16%</tspan></text><circle cx="694" cy="279" r="3.5" fill="#1a7f4b" /><text x="703" y="283" class="mono muted" font-size="11">Go <tspan fill="#8f8980">14%</tspan></text>
+  <circle cx="328" cy="279" r="3.5" fill="#6e42c1" /><text x="337" y="283" class="mono muted" font-size="11">TypeScript <tspan fill="#8f8980">78%</tspan></text><circle cx="450" cy="279" r="3.5" fill="#1d63dc" /><text x="459" y="283" class="mono muted" font-size="11">Python <tspan fill="#8f8980">17%</tspan></text><circle cx="572" cy="279" r="3.5" fill="#1a7f4b" /><text x="581" y="283" class="mono muted" font-size="11">Go <tspan fill="#8f8980">2%</tspan></text><circle cx="694" cy="279" r="3.5" fill="#1a7f4b" /><text x="703" y="283" class="mono muted" font-size="11">C# <tspan fill="#8f8980">2%</tspan></text>
 </svg>
