@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="196" viewBox="0 0 412 196" role="img" aria-label="career-copilot">
+  <style>
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  </style>
+
+  <rect x="1" y="1" width="410" height="194" rx="12" fill="#242226" stroke="#36333a" stroke-width="1.2" />
+
+  <!-- Header -->
+  <text x="22" y="34" class="mono" font-size="15" font-weight="600" fill="#e6e2dc">career-copilot</text>
+  <rect x="314" y="19" width="76" height="20" rx="10" fill="#2b292e" stroke="#2d2a31" stroke-width="1" />
+  <circle cx="326" cy="29" r="3" fill="#6ba4ff" />
+  <text x="335" y="32.5" class="mono" font-size="9.5" letter-spacing="0.6" fill="#9c968e">SHIPPED</text>
+
+  <!-- Description -->
+  <text x="22" y="68" class="sans" font-size="12" fill="#9c968e">Job-matching platform using custom TF-IDF,</text><text x="22" y="87" class="sans" font-size="12" fill="#9c968e">cosine similarity, and spaCy NLP to score</text><text x="22" y="106" class="sans" font-size="12" fill="#9c968e">CV alignment with AI cover letters.</text>
+
+  <!-- Domain Schematic -->
+  
+  <g transform="translate(296, 54)">
+    <rect x="0" y="0" width="94" height="72" rx="8" fill="#2b292e" stroke="#2d2a31" stroke-width="1" />
+    <line x1="16" y1="52" x2="78" y2="52" stroke="#36333a" stroke-width="1" />
+    <line x1="16" y1="52" x2="16" y2="12" stroke="#36333a" stroke-width="1" />
+    <line x1="16" y1="52" x2="72" y2="20" stroke="#6ba4ff" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="16" y1="52" x2="76" y2="38" stroke="#b596f5" stroke-width="1.8" stroke-linecap="round" />
+    <path d="M 38 39 A 24 24 0 0 1 40 46" fill="none" stroke="#ebb666" stroke-width="1.5" />
+    <text x="45" y="45" class="mono" font-size="8.5" fill="#ebb666">cos θ</text>
+    <text x="10" y="64" class="mono" font-size="8" fill="#6b655f">TF-IDF</text>
+  </g>
+
+  <!-- Footer Pills -->
+  <line x1="22" y1="143" x2="390" y2="143" stroke="#2d2a31" stroke-width="1" />
+  <rect x="22" y="156" width="66" height="22" rx="5" fill="#2c2930" stroke="#2d2a31" stroke-width="1" /><text x="54.8" y="170.5" text-anchor="middle" class="mono" font-size="10.5" fill="#cbc5bc">Next.js</text><rect x="96" y="156" width="66" height="22" rx="5" fill="#2c2930" stroke="#2d2a31" stroke-width="1" /><text x="128.4" y="170.5" text-anchor="middle" class="mono" font-size="10.5" fill="#cbc5bc">FastAPI</text><rect x="169" y="156" width="52" height="22" rx="5" fill="#2c2930" stroke="#2d2a31" stroke-width="1" /><text x="195.2" y="170.5" text-anchor="middle" class="mono" font-size="10.5" fill="#cbc5bc">spaCy</text><rect x="229" y="156" width="86" height="22" rx="5" fill="#2c2930" stroke="#2d2a31" stroke-width="1" /><text x="272.2" y="170.5" text-anchor="middle" class="mono" font-size="10.5" fill="#cbc5bc">PostgreSQL</text>
+  <text x="390" y="171" text-anchor="end" class="mono" font-size="13" fill="#6b655f">↗</text>
+</svg>
