@@ -62,7 +62,7 @@
   <!-- KPI Row -->
   <line x1="40" y1="222" x2="280" y2="222" stroke="#2d2a31" stroke-width="1" />
   <text x="40" y="242" class="mono" font-size="9.5" letter-spacing="0.8" fill="#6b655f">CONTRIBS / 1Y</text>
-  <text x="40" y="264" class="mono" font-size="18" font-weight="600" fill="#e6e2dc">148</text>
+  <text x="40" y="264" class="mono" font-size="18" font-weight="600" fill="#e6e2dc">149</text>
 
   <text x="148" y="242" class="mono" font-size="9.5" letter-spacing="0.8" fill="#6b655f">REPOS</text>
   <text x="148" y="264" class="mono" font-size="18" font-weight="600" fill="#e6e2dc">12</text>
@@ -85,7 +85,7 @@
   <!-- Language Breakdown -->
   <text x="324" y="245" class="mono" font-size="10" letter-spacing="1.2" fill="#9c968e">PRIMARY LANGUAGES</text>
   <g clip-path="url(#langBarClip)">
-    <rect x="324.0" y="256" width="384.7" height="8" fill="#b596f5" /><rect x="708.7" y="256" width="81.7" height="8" fill="#6ba4ff" /><rect x="790.4" y="256" width="11.8" height="8" fill="#6ee097" /><rect x="802.2" y="256" width="9.8" height="8" fill="#6ee097" />
+    <rect x="324.0" y="256" width="381.8" height="8" fill="#b596f5" /><rect x="705.8" y="256" width="84.5" height="8" fill="#6ba4ff" /><rect x="790.4" y="256" width="11.8" height="8" fill="#6ee097" /><rect x="802.2" y="256" width="9.8" height="8" fill="#6ee097" />
   </g>
   <circle cx="328" cy="279" r="3.5" fill="#b596f5" /><text x="337" y="283" class="mono muted" font-size="11">TypeScript <tspan fill="#6b655f">78%</tspan></text><circle cx="450" cy="279" r="3.5" fill="#6ba4ff" /><text x="459" y="283" class="mono muted" font-size="11">Python <tspan fill="#6b655f">17%</tspan></text><circle cx="572" cy="279" r="3.5" fill="#6ee097" /><text x="581" y="283" class="mono muted" font-size="11">Go <tspan fill="#6b655f">2%</tspan></text><circle cx="694" cy="279" r="3.5" fill="#6ee097" /><text x="703" y="283" class="mono muted" font-size="11">C# <tspan fill="#6b655f">2%</tspan></text>
 </svg>
