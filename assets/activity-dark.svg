@@ -7,7 +7,7 @@
 
   <text x="43" y="28" class="mono" font-size="10.5" letter-spacing="1.1" fill="#9c968e">CONTRIBUTION CADENCE · LAST 52 WEEKS</text>
   <text x="795" y="28" text-anchor="end" class="mono" font-size="11" fill="#e6e2dc">
-    <tspan fill="#ebb666">154</tspan>
+    <tspan fill="#ebb666">155</tspan>
     <tspan fill="#9c968e"> contributions · </tspan>
     <tspan fill="#6ee097">5d</tspan>
     <tspan fill="#9c968e"> streak</tspan>

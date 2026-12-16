@@ -62,7 +62,7 @@
   <!-- KPI Row -->
   <line x1="40" y1="222" x2="280" y2="222" stroke="#eae7e1" stroke-width="1" />
   <text x="40" y="242" class="mono" font-size="9.5" letter-spacing="0.8" fill="#8f8980">CONTRIBS / 1Y</text>
-  <text x="40" y="264" class="mono" font-size="18" font-weight="600" fill="#1f1d1b">154</text>
+  <text x="40" y="264" class="mono" font-size="18" font-weight="600" fill="#1f1d1b">155</text>
 
   <text x="148" y="242" class="mono" font-size="9.5" letter-spacing="0.8" fill="#8f8980">REPOS</text>
   <text x="148" y="264" class="mono" font-size="18" font-weight="600" fill="#1f1d1b">12</text>
