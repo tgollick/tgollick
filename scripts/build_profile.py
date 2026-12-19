@@ -69,7 +69,7 @@ LANG_COLOR_KEYS = {
 PROJECTS = [
     {
         "slug": "paceon",
-        "name": "Paceon",
+        "name": "paceon",
         "status": "ACTIVE",
         "status_color": "mint",
         "lines": [
